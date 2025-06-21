@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using TodoListApp.DAL.Data;
+using TodoListApp.WebApi.Data;
 
 namespace TodoListApp.WebApi;
 
