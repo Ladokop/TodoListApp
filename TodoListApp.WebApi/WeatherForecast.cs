@@ -1,6 +1,6 @@
 namespace TodoListApp.WebApi;
 
-internal class WeatherForecast
+public class WeatherForecast
 {
     public DateTime Date { get; set; }
 
