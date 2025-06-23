@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TodoListApp.WebApi.Data;
+using TodoListApp.WebApi.Services;
 
 namespace TodoListApp.WebApi;
 
@@ -19,6 +20,9 @@ internal static class Program
         // Register the DbContext with dependency injection
         _ = builder.Services.AddDbContext<TodoListDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("TodoListDatabase")));
+
+        // Register the database service with dependency injection
+        _ = builder.Services.AddScoped<ITodoListDatabaseService, TodoListDatabaseService>();
 
         var app = builder.Build();
 

@@ -1,7 +1,9 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace TodoListApp.WebApi.Entities
 {
+    [Table("TodoLists")]
     /// <summary>
     /// Represents a to-do list entity with a title, description, and timestamps.
     /// Inherits from <see cref="BaseEntity"/>.
@@ -9,26 +11,53 @@ namespace TodoListApp.WebApi.Entities
     public class TodoListEntity : BaseEntity
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="TodoListEntity"/> class with a specified Id.
+        /// </summary>
+        /// <param name="id">The unique identifier for the to-do list.</param>
+        public TodoListEntity(int id)
+            : base(id)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TodoListEntity"/> class with specified properties.
+        /// </summary>
+        /// <param name="id">The unique identifier for the to-do list.</param>
+        /// <param name="title">The title of the to-do list.</param>
+        /// <param name="description">The description of the to-do list.</param>
+        /// <param name="createdAt">The creation date and time of the to-do list (in UTC).</param>
+        /// <param name="updatedAt">The last updated date and time of the to-do list (in UTC).</param>
+        public TodoListEntity(int id, string title, string description, DateTime createdAt, DateTime updatedAt)
+            : base(id)
+        {
+            this.Title = title;
+            this.Description = description;
+            this.CreatedAt = createdAt;
+            this.UpdatedAt = updatedAt;
+        }
+
+        /// <summary>
         /// Gets or sets the title of the to-do list.
         /// </summary>
-        [Required]
-        [MaxLength(100)]
+        [Column("title")]
         public string Title { get; set; } = string.Empty;
 
         /// <summary>
         /// Gets or sets the description of the to-do list.
         /// </summary>
-        [MaxLength(500)]
+        [Column("description")]
         public string? Description { get; set; }
 
         /// <summary>
         /// Gets or sets the creation date and time of the to-do list (in UTC).
         /// </summary>
+        [Column("created_at")]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         /// <summary>
         /// Gets or sets the last updated date and time of the to-do list (in UTC).
         /// </summary>
+        [Column("updated_at")]
         public DateTime? UpdatedAt { get; set; }
     }
 }

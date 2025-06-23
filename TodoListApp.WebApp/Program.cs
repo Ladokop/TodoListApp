@@ -8,6 +8,7 @@ public class Program
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
+        builder.Services.AddRazorPages();
 
         var app = builder.Build();
 
@@ -21,6 +22,7 @@ public class Program
 
         app.UseHttpsRedirection();
         app.UseStaticFiles();
+        _ = app.MapRazorPages();
 
         app.UseRouting();
 
