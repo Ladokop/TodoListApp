@@ -41,11 +41,19 @@ public class TodoListDatabaseService : ITodoListDatabaseService
     {
         ArgumentNullException.ThrowIfNull(todoList);
 
-        var entity = new TodoListEntity(todoList.Id) { Title = todoList.Title, CreatedAt = DateTime.UtcNow };
+        var now = DateTime.UtcNow;
+        var entity = new TodoListEntity(todoList.Id)
+        {
+            Title = todoList.Title,
+            Description = todoList.Description,
+            CreatedAt = now,
+            UpdatedAt = now,
+        };
         _ = this.context.TodoLists.Add(entity);
         _ = await this.context.SaveChangesAsync();
         todoList.Id = entity.Id;
         todoList.CreatedAt = entity.CreatedAt;
+        todoList.UpdatedAt = (DateTime)entity.UpdatedAt;
         return todoList;
     }
 
@@ -77,7 +85,17 @@ public class TodoListDatabaseService : ITodoListDatabaseService
         }
 
         entity.Title = todoList.Title;
+        entity.Description = todoList.Description;
+        entity.UpdatedAt = DateTime.UtcNow;
         _ = await this.context.SaveChangesAsync();
-        return new TodoList { Title = entity.Title, CreatedAt = entity.CreatedAt };
+
+        return new TodoList
+        {
+            Id = entity.Id,
+            Title = entity.Title,
+            Description = entity.Description,
+            CreatedAt = entity.CreatedAt,
+            UpdatedAt = entity.UpdatedAt ?? entity.CreatedAt,
+        };
     }
 }

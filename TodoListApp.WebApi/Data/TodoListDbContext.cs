@@ -4,7 +4,7 @@ using TodoListApp.WebApi.Entities;
 namespace TodoListApp.WebApi.Data
 {
     /// <summary>
-    /// Represents the Entity Framework Core database context for the Todo List application.
+    /// Represents the Entity Framework Core database context for the TodoList application.
     /// Provides access to the TodoLists table and manages entity persistence.
     /// </summary>
     public class TodoListDbContext : DbContext

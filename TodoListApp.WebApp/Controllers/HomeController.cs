@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using TodoListApp.WebApp.Models;
 
 namespace TodoListApp.WebApp.Controllers;
-internal class HomeController : Controller
+public class HomeController : Controller
 {
     private readonly ILogger<HomeController> logger;
 
@@ -14,17 +14,17 @@ internal class HomeController : Controller
 
     public IActionResult Index()
     {
-        return View();
+        return this.View();
     }
 
     public IActionResult Privacy()
     {
-        return View();
+        return this.View();
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return this.View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? this.HttpContext.TraceIdentifier });
     }
 }
