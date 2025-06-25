@@ -20,7 +20,7 @@ internal static class Program
         // Register the DbContext with dependency injection
         _ = builder.Services.AddDbContext<TodoListDbContext>(options =>
             options.UseSqlServer(
-                builder.Configuration.GetConnectionString("UsersDbConnection"))) ?? throw new InvalidOperationException("Failed to register TodoListDbContext with dependency injection or connection not found");
+                builder.Configuration.GetConnectionString("DefaultConnection"))) ?? throw new InvalidOperationException("Failed to register TodoListDbContext with dependency injection or connection not found");
 
         // Register the database service with dependency injection
         _ = builder.Services.AddScoped<ITodoListDatabaseService, TodoListDatabaseService>();

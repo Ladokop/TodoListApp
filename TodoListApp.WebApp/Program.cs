@@ -1,3 +1,5 @@
+using TodoListApp.WebApp.Services;
+
 namespace TodoListApp.WebApp;
 
 public class Program
@@ -7,30 +9,36 @@ public class Program
         var builder = WebApplication.CreateBuilder(args);
 
         // Add services to the container.
-        builder.Services.AddControllersWithViews();
-        builder.Services.AddRazorPages();
+        _ = builder.Services.AddControllersWithViews();
+        _ = builder.Services.AddRazorPages();
+
+        _ = builder.Services.AddHttpClient<ITodoListWebApiService, TodoListWebApiService>(client =>
+        {
+            client.BaseAddress = new Uri(builder.Configuration["TodoListApiBaseUrl"]!);
+        });
 
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())
         {
-            app.UseExceptionHandler("/Home/Error");
+            _ = app.UseExceptionHandler("/Home/Error");
+
             // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-            app.UseHsts();
+            _ = app.UseHsts();
         }
 
-        app.UseHttpsRedirection();
-        app.UseStaticFiles();
+        _ = app.UseHttpsRedirection();
+        _ = app.UseStaticFiles();
         _ = app.MapRazorPages();
 
-        app.UseRouting();
+        _ = app.UseRouting();
 
-        app.UseAuthorization();
+        _ = app.UseAuthorization();
 
-        app.MapControllerRoute(
+        _ = app.MapControllerRoute(
             name: "default",
-            pattern: "{controller=Home}/{action=Index}/{id?}");
+            pattern: "{controller=TodoList}/{action=Index}/{id?}");
 
         app.Run();
     }

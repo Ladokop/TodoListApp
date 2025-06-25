@@ -1,0 +1,22 @@
+@model IEnumerable<TodoListApp.WebApp.Models.TodoListWebApiModel>
+
+@{
+    ViewData["Title"] = "To-do Lists";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@foreach (var item in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <ul class="list-unstyled">
+                <li><strong>Id:</strong> @item.Id</li>
+                <li><strong>Title:</strong> @item.Title</li>
+                <li><strong>Description:</strong> @item.Description</li>
+                <li><strong>Created At:</strong> @item.CreatedAt.ToString("g")</li>
+                <li><strong>Updated At:</strong> @item.UpdatedAt.ToString("g")</li>
+            </ul>
+        </div>
+    </div>
+}

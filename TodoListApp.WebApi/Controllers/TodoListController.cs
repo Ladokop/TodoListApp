@@ -13,14 +13,16 @@ namespace TodoListApp.WebApi.Controllers;
 public class TodoListController : ControllerBase
 {
     private readonly ITodoListDatabaseService todoListDatabaseService;
+    private readonly ILogger<TodoListController> logger;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="TodoListController"/> class.
     /// </summary>
     /// <param name="todoListDatabaseService">The service for to-do list database operations.</param>
-    public TodoListController(ITodoListDatabaseService todoListDatabaseService)
+    public TodoListController(ITodoListDatabaseService todoListDatabaseService, ILogger<TodoListController> logger)
     {
         this.todoListDatabaseService = todoListDatabaseService;
+        this.logger = logger;
     }
 
     /// <summary>
@@ -66,7 +68,7 @@ public class TodoListController : ControllerBase
 
         try
         {
-            var todoList = new TodoList
+            var todoList = new TodoListDto
             {
                 Title = model.Title,
                 Description = model.Description,
@@ -153,7 +155,7 @@ public class TodoListController : ControllerBase
 
         try
         {
-            var todoList = new TodoList
+            var todoList = new TodoListDto
             {
                 Id = model.Id,
                 Title = model.Title,

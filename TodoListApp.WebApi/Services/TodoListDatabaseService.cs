@@ -22,22 +22,22 @@ public class TodoListDatabaseService : ITodoListDatabaseService
     }
 
     /// <inheritdoc/>
-    public async Task<List<TodoList>> GetAllAsync()
+    public async Task<List<TodoListDto>> GetAllAsync()
     {
         return await this.context.TodoLists
-            .Select(e => new TodoList { Title = e.Title, CreatedAt = e.CreatedAt })
+            .Select(e => new TodoListDto { Title = e.Title, CreatedAt = e.CreatedAt })
             .ToListAsync();
     }
 
     /// <inheritdoc/>
-    public async Task<TodoList?> GetByIdAsync(int id)
+    public async Task<TodoListDto?> GetByIdAsync(int id)
     {
         var entity = await this.context.TodoLists.FindAsync(id);
-        return entity == null ? null : new TodoList { Title = entity.Title, CreatedAt = entity.CreatedAt };
+        return entity == null ? null : new TodoListDto { Title = entity.Title, CreatedAt = entity.CreatedAt };
     }
 
     /// <inheritdoc/>
-    public async Task<TodoList> AddAsync(TodoList todoList)
+    public async Task<TodoListDto> AddAsync(TodoListDto todoList)
     {
         ArgumentNullException.ThrowIfNull(todoList);
 
@@ -74,7 +74,7 @@ public class TodoListDatabaseService : ITodoListDatabaseService
     }
 
     /// <inheritdoc/>
-    public async Task<TodoList?> UpdateAsync(TodoList todoList)
+    public async Task<TodoListDto?> UpdateAsync(TodoListDto todoList)
     {
         ArgumentNullException.ThrowIfNull(todoList);
 
@@ -89,7 +89,7 @@ public class TodoListDatabaseService : ITodoListDatabaseService
         entity.UpdatedAt = DateTime.UtcNow;
         _ = await this.context.SaveChangesAsync();
 
-        return new TodoList
+        return new TodoListDto
         {
             Id = entity.Id,
             Title = entity.Title,

@@ -3,10 +3,10 @@ namespace TodoListApp.WebApi.DTO;
 /// <summary>
 /// Represents a to-do list with an identifier, title, and creation date.
 /// </summary>
-public class TodoList
+public class TodoListDto
 {
     /// <summary>
-    /// Gets or sets initializes a new instance of the <see cref="TodoList"/> class with the specified identifier.
+    /// Gets or sets initializes a new instance of the <see cref="TodoListDto"/> class with the specified identifier.
     /// </summary>
     public int Id { get; set; }
 
