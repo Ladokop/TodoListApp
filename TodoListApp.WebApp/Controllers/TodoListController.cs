@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using TodoListApp.WebApp.DTO;
 using TodoListApp.WebApp.Models;
 using TodoListApp.WebApp.Services;
 
@@ -36,4 +37,110 @@ public class TodoListController : Controller
         return this.View(viewModels);
     }
 
+    // US02: Show Add form
+    [HttpGet]
+    public IActionResult Add()
+    {
+        return this.View();
+    }
+
+    // US02: Handle Add form POST
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Add(TodoListWebApiModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return this.View(model);
+        }
+
+        var dto = new TodoListDto
+        {
+            Title = model.Title,
+            Description = model.Description,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow,
+        };
+
+        await this.todoListWebApiService.AddAsync(dto);
+        return this.RedirectToAction(nameof(IndexAsync));
+    }
+
+    // US03: Show Delete confirmation
+    [HttpGet]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var dto = await this.todoListWebApiService.GetByIdAsync(id);
+        if (dto == null)
+        {
+            return NotFound();
+        }
+
+        var model = new TodoListWebApiModel
+        {
+            Id = dto.Id,
+            Title = dto.Title,
+            Description = dto.Description,
+            CreatedAt = dto.CreatedAt,
+            UpdatedAt = dto.UpdatedAt,
+        };
+
+        return this.View(model);
+    }
+
+    // US03: Handle Delete POST
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        _ = await this.todoListWebApiService.DeleteAsync(id);
+        return this.RedirectToAction(nameof(this.IndexAsync));
+    }
+
+    // US04: Show Edit form
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var dto = await this.todoListWebApiService.GetByIdAsync(id);
+        if (dto == null)
+        {
+            return NotFound();
+        }
+
+        var model = new TodoListWebApiModel
+        {
+            Id = dto.Id,
+            Title = dto.Title,
+            Description = dto.Description,
+            CreatedAt = dto.CreatedAt,
+            UpdatedAt = dto.UpdatedAt,
+        };
+
+        return this.View(model);
+    }
+
+    // US04: Handle Edit form POST
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(TodoListWebApiModel model)
+    {
+        ArgumentNullException.ThrowIfNull(model);
+
+        if (!this.ModelState.IsValid)
+        {
+            return this.View(model);
+        }
+
+        var dto = new TodoListDto
+        {
+            Id = model.Id,
+            Title = model.Title,
+            Description = model.Description,
+            CreatedAt = model.CreatedAt,
+            UpdatedAt = DateTime.UtcNow,
+        };
+
+        _ = await this.todoListWebApiService.UpdateAsync(dto);
+        return this.RedirectToAction(nameof(IndexAsync));
+    }
 }
