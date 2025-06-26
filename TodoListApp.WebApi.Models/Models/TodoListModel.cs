@@ -1,4 +1,4 @@
-namespace TodoListApp.WebApi.Models;
+namespace TodoListApp.WebApi.Models.Models;
 
 /// <summary>
 /// Represents a to-do list model used for API responses and requests.

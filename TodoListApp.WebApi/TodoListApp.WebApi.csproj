@@ -42,4 +42,12 @@
   <ItemGroup>
     <ProjectReference Include="..\TodoListApp.WebApi.Models\TodoListApp.WebApi.Models.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TodoListApp.DataAccess\TodoListApp.DataAccess.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TodoListApp.Services\TodoListApp.Services.csproj" />
+  </ItemGroup>
 </Project>

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace TodoListApp.WebApi.Entities
+namespace TodoListApp.DataAccess.Entities
 {
     /// <summary>
     /// Represents the base entity for all database entities in the application.

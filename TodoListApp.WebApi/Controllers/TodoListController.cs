@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using TodoListApp.WebApi.DTO;
-using TodoListApp.WebApi.Models;
-using TodoListApp.WebApi.Services;
+using TodoListApp.Services.Interfaces;
+using TodoListApp.WebApi.Models.DTOs;
+using TodoListApp.WebApi.Models.Models;
 
 namespace TodoListApp.WebApi.Controllers;
 

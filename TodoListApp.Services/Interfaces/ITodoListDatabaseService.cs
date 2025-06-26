@@ -1,6 +1,6 @@
-using TodoListApp.WebApi.DTO;
+using TodoListApp.WebApi.Models.DTOs;
 
-namespace TodoListApp.WebApi.Services;
+namespace TodoListApp.Services.Interfaces;
 
 /// <summary>
 /// Defines database operations for managing to-do lists.

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using TodoListApp.WebApi.Entities;
+using TodoListApp.DataAccess.Entities;
 
-namespace TodoListApp.WebApi.Data
+namespace TodoListApp.DataAccess.Data
 {
     /// <summary>
     /// Represents the Entity Framework Core database context for the TodoList application.

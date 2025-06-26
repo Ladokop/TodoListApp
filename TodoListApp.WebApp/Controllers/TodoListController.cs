@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using TodoListApp.WebApp.DTO;
+using TodoListApp.Services.Interfaces;
+using TodoListApp.WebApi.Models.DTOs;
 using TodoListApp.WebApp.Models;
-using TodoListApp.WebApp.Services;
 
 namespace TodoListApp.WebApp.Controllers;
 
@@ -62,7 +62,7 @@ public class TodoListController : Controller
             UpdatedAt = DateTime.UtcNow,
         };
 
-        await this.todoListWebApiService.AddAsync(dto);
+        _ = await this.todoListWebApiService.AddAsync(dto);
         return this.RedirectToAction(nameof(IndexAsync));
     }
 

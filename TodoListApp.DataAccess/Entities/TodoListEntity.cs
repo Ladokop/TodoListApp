@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace TodoListApp.WebApi.Entities
+namespace TodoListApp.DataAccess.Entities
 {
     [Table("TodoLists")]
     /// <summary>

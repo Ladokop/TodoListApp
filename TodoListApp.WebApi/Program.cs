@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using TodoListApp.WebApi.Data;
-using TodoListApp.WebApi.Services;
+using TodoListApp.DataAccess.Data;
+using TodoListApp.Services.Interfaces;
+using TodoListApp.Services.Implementations;
 
 namespace TodoListApp.WebApi;
 

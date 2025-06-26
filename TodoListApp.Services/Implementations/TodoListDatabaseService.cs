@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using TodoListApp.WebApi.Data;
-using TodoListApp.WebApi.DTO;
-using TodoListApp.WebApi.Entities;
+using TodoListApp.Services.Interfaces;
+using TodoListApp.DataAccess.Data;
+using TodoListApp.DataAccess.Entities;
+using TodoListApp.WebApi.Models.DTOs;
 
-namespace TodoListApp.WebApi.Services;
-
+namespace TodoListApp.Services.Implementations;
 /// <summary>
 /// Provides database operations for to-do lists.
 /// </summary>
@@ -25,7 +25,14 @@ public class TodoListDatabaseService : ITodoListDatabaseService
     public async Task<List<TodoListDto>> GetAllAsync()
     {
         return await this.context.TodoLists
-            .Select(e => new TodoListDto { Title = e.Title, CreatedAt = e.CreatedAt })
+            .Select(e => new TodoListDto
+            {
+                Id = e.Id,
+                Title = e.Title,
+                Description = e.Description,
+                CreatedAt = e.CreatedAt,
+                UpdatedAt = e.UpdatedAt ?? e.CreatedAt
+            })
             .ToListAsync();
     }
 

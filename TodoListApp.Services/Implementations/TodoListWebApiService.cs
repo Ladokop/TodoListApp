@@ -1,9 +1,10 @@
+using System.Net.Http.Json;
 using System.Diagnostics;
-using TodoListApp.WebApi.Models;
-using TodoListApp.WebApp.DTO;
-using TodoListApp.WebApp.Models;
+using TodoListApp.Services.Interfaces;
+using TodoListApp.WebApi.Models.DTOs;
+using TodoListApp.WebApi.Models.Models;
 
-namespace TodoListApp.WebApp.Services;
+namespace TodoListApp.Services.Implementations;
 
 /// <summary>
 /// Service for managing to-do lists via the Web API.

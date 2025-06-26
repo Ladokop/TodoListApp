@@ -1,4 +1,4 @@
-namespace TodoListApp.WebApi.DTO;
+namespace TodoListApp.WebApi.Models.DTOs;
 
 /// <summary>
 /// Represents a to-do list with an identifier, title, and creation date.

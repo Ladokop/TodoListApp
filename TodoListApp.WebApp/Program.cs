@@ -1,4 +1,5 @@
-using TodoListApp.WebApp.Services;
+using TodoListApp.Services.Implementations;
+using TodoListApp.Services.Interfaces;
 
 namespace TodoListApp.WebApp;
 
@@ -14,7 +15,7 @@ public class Program
 
         _ = builder.Services.AddHttpClient<ITodoListWebApiService, TodoListWebApiService>(client =>
         {
-            client.BaseAddress = new Uri(builder.Configuration["TodoListApiBaseUrl"]!);
+            client.BaseAddress = new Uri(builder.Configuration["TodoListApiBaseUrl"] ?? throw new InvalidOperationException("TodoListApiBaseUrl configuration not found"));
         });
 
         var app = builder.Build();

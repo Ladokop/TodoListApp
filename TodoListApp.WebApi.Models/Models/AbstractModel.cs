@@ -1,4 +1,4 @@
-namespace TodoListApp.WebApi.Models;
+namespace TodoListApp.WebApi.Models.Models;
 
 /// <summary>
 /// Provides a base model with a unique identifier for derived data models.
