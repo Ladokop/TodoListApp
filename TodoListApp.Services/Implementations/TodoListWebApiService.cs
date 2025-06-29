@@ -1,5 +1,6 @@
 using System.Net.Http.Json;
-using System.Diagnostics;
+using Microsoft.Extensions.Logging;
+using TodoListApp.Services.Implementations.Logging;
 using TodoListApp.Services.Interfaces;
 using TodoListApp.WebApi.Models.DTOs;
 using TodoListApp.WebApi.Models.Models;
@@ -12,14 +13,17 @@ namespace TodoListApp.Services.Implementations;
 public class TodoListWebApiService : ITodoListWebApiService
 {
     private readonly HttpClient httpClient;
+    private readonly ILogger<TodoListWebApiService> logger;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="TodoListWebApiService"/> class.
     /// </summary>
     /// <param name="httpClient">The HTTP client used to communicate with the Web API.</param>
-    public TodoListWebApiService(HttpClient httpClient)
+    /// <param name="logger">The logger instance.</param>
+    public TodoListWebApiService(HttpClient httpClient, ILogger<TodoListWebApiService> logger)
     {
         this.httpClient = httpClient;
+        this.logger = logger;
     }
 
     /// <summary>
@@ -28,10 +32,11 @@ public class TodoListWebApiService : ITodoListWebApiService
     /// <returns>A list of all to-do lists.</returns>
     public async Task<List<TodoListDto>> GetAllAsync()
     {
+        WebApiServiceLogging.RequestingAll(this.logger);
         try
         {
             var webApiModels = await this.httpClient.GetFromJsonAsync<List<TodoListModel>>("api/TodoList") ?? new List<TodoListModel>();
-            return webApiModels.Select(model => new TodoListDto
+            var result = webApiModels.Select(model => new TodoListDto
             {
                 Id = model.Id,
                 Title = model.Title,
@@ -39,17 +44,17 @@ public class TodoListWebApiService : ITodoListWebApiService
                 CreatedAt = model.CreatedAt,
                 UpdatedAt = model.UpdatedAt,
             }).ToList();
+            WebApiServiceLogging.ReceivedCount(this.logger, result.Count);
+            return result;
         }
         catch (HttpRequestException ex)
         {
-            Debug.WriteLine($"HTTP error: {ex.Message}");
-
-            // Optionally log or rethrow
+            WebApiServiceLogging.HttpErrorGettingAll(this.logger, ex);
             throw;
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"General error: {ex.Message}");
+            WebApiServiceLogging.GeneralErrorGettingAll(this.logger, ex);
             throw;
         }
     }
@@ -61,7 +66,31 @@ public class TodoListWebApiService : ITodoListWebApiService
     /// <returns>The to-do list if found; otherwise, null.</returns>
     public async Task<TodoListDto?> GetByIdAsync(int id)
     {
-        return await this.httpClient.GetFromJsonAsync<TodoListDto>($"api/TodoList/{id}");
+        WebApiServiceLogging.RequestingById(this.logger, id);
+        try
+        {
+            var result = await this.httpClient.GetFromJsonAsync<TodoListDto>($"api/TodoList/{id}");
+            if (result == null)
+            {
+                WebApiServiceLogging.NotFound(this.logger, id);
+            }
+            else
+            {
+                WebApiServiceLogging.ReceivedById(this.logger, id);
+            }
+
+            return result;
+        }
+        catch (HttpRequestException ex)
+        {
+            WebApiServiceLogging.HttpErrorGettingById(this.logger, id, ex);
+            throw;
+        }
+        catch (Exception ex)
+        {
+            WebApiServiceLogging.GeneralErrorGettingById(this.logger, id, ex);
+            throw;
+        }
     }
 
     /// <summary>
@@ -71,9 +100,26 @@ public class TodoListWebApiService : ITodoListWebApiService
     /// <returns>The added to-do list with its new identifier.</returns>
     public async Task<TodoListDto> AddAsync(TodoListDto todoList)
     {
-        var response = await this.httpClient.PostAsJsonAsync("api/TodoList", todoList);
-        _ = response.EnsureSuccessStatusCode();
-        return (await response.Content.ReadFromJsonAsync<TodoListDto>())!;
+        ArgumentNullException.ThrowIfNull(todoList, nameof(todoList));
+        WebApiServiceLogging.Adding(this.logger, todoList.Title);
+        try
+        {
+            var response = await this.httpClient.PostAsJsonAsync("api/TodoList", todoList);
+            _ = response.EnsureSuccessStatusCode();
+            var result = (await response.Content.ReadFromJsonAsync<TodoListDto>())!;
+            WebApiServiceLogging.Added(this.logger, result.Id);
+            return result;
+        }
+        catch (HttpRequestException ex)
+        {
+            WebApiServiceLogging.HttpErrorAdding(this.logger, ex);
+            throw;
+        }
+        catch (Exception ex)
+        {
+            WebApiServiceLogging.GeneralErrorAdding(this.logger, ex);
+            throw;
+        }
     }
 
     /// <summary>
@@ -83,9 +129,31 @@ public class TodoListWebApiService : ITodoListWebApiService
     /// <returns>True if the to-do list was deleted; otherwise, false.</returns>
     public async Task<bool> DeleteAsync(int id)
     {
-        var uri = new Uri($"api/TodoList/{id}", UriKind.Relative);
-        var response = await this.httpClient.DeleteAsync(uri);
-        return response.IsSuccessStatusCode;
+        WebApiServiceLogging.Deleting(this.logger, id);
+        try
+        {
+            var uri = new Uri($"api/TodoList/{id}", UriKind.Relative);
+            var response = await this.httpClient.DeleteAsync(uri);
+            if (response.IsSuccessStatusCode)
+            {
+                WebApiServiceLogging.Deleted(this.logger, id);
+            }
+            else
+            {
+                WebApiServiceLogging.DeleteFailed(this.logger, id, response.StatusCode.ToString());
+            }
+            return response.IsSuccessStatusCode;
+        }
+        catch (HttpRequestException ex)
+        {
+            WebApiServiceLogging.HttpErrorDeleting(this.logger, id, ex);
+            throw;
+        }
+        catch (Exception ex)
+        {
+            WebApiServiceLogging.GeneralErrorDeleting(this.logger, id, ex);
+            throw;
+        }
     }
 
     /// <summary>
@@ -96,13 +164,28 @@ public class TodoListWebApiService : ITodoListWebApiService
     public async Task<TodoListDto?> UpdateAsync(TodoListDto todoList)
     {
         ArgumentNullException.ThrowIfNull(todoList);
-
-        var response = await this.httpClient.PutAsJsonAsync($"api/TodoList/{todoList.Id}", todoList);
-        if (!response.IsSuccessStatusCode)
+        WebApiServiceLogging.Updating(this.logger, todoList.Id);
+        try
         {
-            return null;
+            var response = await this.httpClient.PutAsJsonAsync($"api/TodoList/{todoList.Id}", todoList);
+            if (!response.IsSuccessStatusCode)
+            {
+                WebApiServiceLogging.UpdateFailed(this.logger, todoList.Id, response.StatusCode.ToString());
+                return null;
+            }
+            var result = await response.Content.ReadFromJsonAsync<TodoListDto>();
+            WebApiServiceLogging.Updated(this.logger, todoList.Id);
+            return result;
         }
-
-        return await response.Content.ReadFromJsonAsync<TodoListDto>();
+        catch (HttpRequestException ex)
+        {
+            WebApiServiceLogging.HttpErrorUpdating(this.logger, todoList.Id, ex);
+            throw;
+        }
+        catch (Exception ex)
+        {
+            WebApiServiceLogging.GeneralErrorUpdating(this.logger, todoList.Id, ex);
+            throw;
+        }
     }
 }

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using TodoListApp.Services.Interfaces;
+using TodoListApp.WebApi.Controllers.Logging;
 using TodoListApp.WebApi.Models.DTOs;
 using TodoListApp.WebApi.Models.Models;
 
@@ -33,6 +34,7 @@ public class TodoListController : ControllerBase
     [Produces("application/json")]
     public async Task<ActionResult<IEnumerable<TodoListModel>>> GetAll()
     {
+        ApiTodoListControllerLogging.GettingAllTodoLists(this.logger);
         var todoLists = await this.todoListDatabaseService.GetAllAsync();
         var models = todoLists.Select(t => new TodoListModel
         {
@@ -42,6 +44,7 @@ public class TodoListController : ControllerBase
             CreatedAt = t.CreatedAt,
             UpdatedAt = t.UpdatedAt,
         });
+        ApiTodoListControllerLogging.RetrievedTodoLists(this.logger, models.Count());
         return this.Ok(models);
     }
 
@@ -57,11 +60,13 @@ public class TodoListController : ControllerBase
     {
         if (model == null)
         {
+            ApiTodoListControllerLogging.AddCalledWithNullModel(this.logger);
             return this.BadRequest("Request body is null.");
         }
 
         if (string.IsNullOrWhiteSpace(model.Title))
         {
+            ApiTodoListControllerLogging.AddCalledWithMissingTitle(this.logger);
             this.ModelState.AddModelError(nameof(model.Title), "Title is required.");
             return this.ValidationProblem(this.ModelState);
         }
@@ -87,11 +92,13 @@ public class TodoListController : ControllerBase
                 UpdatedAt = created.UpdatedAt,
             };
 
+            ApiTodoListControllerLogging.AddedTodoList(this.logger, resultModel.Id);
             return this.CreatedAtAction(nameof(this.GetAll), new { id = resultModel.Id }, resultModel);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            return this.StatusCode(500, "An unexpected error occurred.");
+            ApiTodoListControllerLogging.ErrorAddingTodoList(this.logger, ex);
+            return this.StatusCode(500, "An unexpected error occurred1.");
             throw;
         }
     }
@@ -106,6 +113,7 @@ public class TodoListController : ControllerBase
     {
         if (id <= 0)
         {
+            ApiTodoListControllerLogging.DeleteCalledWithInvalidId(this.logger, id);
             return this.BadRequest("Invalid to-do list id.");
         }
 
@@ -114,13 +122,16 @@ public class TodoListController : ControllerBase
             var deleted = await this.todoListDatabaseService.DeleteAsync(id);
             if (!deleted)
             {
+                ApiTodoListControllerLogging.TodoListNotFoundForDeletion(this.logger, id);
                 return this.NotFound($"To-do list with id {id} not found.");
             }
 
+            ApiTodoListControllerLogging.DeletedTodoList(this.logger, id);
             return this.NoContent();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            ApiTodoListControllerLogging.ErrorDeletingTodoList(this.logger, id, ex);
             return this.StatusCode(500, "An unexpected error occurred.");
             throw;
         }
@@ -139,16 +150,19 @@ public class TodoListController : ControllerBase
     {
         if (model == null)
         {
+            ApiTodoListControllerLogging.UpdateCalledWithNullModel(this.logger);
             return this.BadRequest("Request body is null.");
         }
 
         if (id != model.Id)
         {
+            ApiTodoListControllerLogging.UpdateCalledWithMismatchedId(this.logger, id, model.Id);
             return this.BadRequest("Id in URL does not match Id in body.");
         }
 
         if (string.IsNullOrWhiteSpace(model.Title))
         {
+            ApiTodoListControllerLogging.UpdateCalledWithMissingTitle(this.logger);
             this.ModelState.AddModelError(nameof(model.Title), "Title is required.");
             return this.ValidationProblem(this.ModelState);
         }
@@ -168,6 +182,7 @@ public class TodoListController : ControllerBase
 
             if (updated == null)
             {
+                ApiTodoListControllerLogging.TodoListNotFoundForUpdate(this.logger, id);
                 return this.NotFound($"To-do list with id {id} not found.");
             }
 
@@ -180,10 +195,12 @@ public class TodoListController : ControllerBase
                 UpdatedAt = updated.UpdatedAt,
             };
 
+            ApiTodoListControllerLogging.UpdatedTodoList(this.logger, id);
             return this.Ok(resultModel);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            ApiTodoListControllerLogging.ErrorUpdatingTodoList(this.logger, id, ex);
             return this.StatusCode(500, "An unexpected error occurred.");
             throw;
         }
