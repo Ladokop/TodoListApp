@@ -106,7 +106,7 @@ public class TodoListWebApiService : ITodoListWebApiService
         {
             var response = await this.httpClient.PostAsJsonAsync("api/TodoList", todoList);
             _ = response.EnsureSuccessStatusCode();
-            var result = (await response.Content.ReadFromJsonAsync<TodoListDto>())!;
+            var result = (await response.Content.ReadFromJsonAsync<TodoListDto>()) ?? throw new InvalidOperationException("Failed to deserialize the response from the API.");
             WebApiServiceLogging.Added(this.logger, result.Id);
             return result;
         }
@@ -142,6 +142,7 @@ public class TodoListWebApiService : ITodoListWebApiService
             {
                 WebApiServiceLogging.DeleteFailed(this.logger, id, response.StatusCode.ToString());
             }
+
             return response.IsSuccessStatusCode;
         }
         catch (HttpRequestException ex)
@@ -173,6 +174,7 @@ public class TodoListWebApiService : ITodoListWebApiService
                 WebApiServiceLogging.UpdateFailed(this.logger, todoList.Id, response.StatusCode.ToString());
                 return null;
             }
+
             var result = await response.Content.ReadFromJsonAsync<TodoListDto>();
             WebApiServiceLogging.Updated(this.logger, todoList.Id);
             return result;

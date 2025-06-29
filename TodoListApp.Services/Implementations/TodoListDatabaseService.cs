@@ -7,6 +7,7 @@ using TodoListApp.Services.Interfaces;
 using TodoListApp.WebApi.Models.DTOs;
 
 namespace TodoListApp.Services.Implementations;
+
 /// <summary>
 /// Provides database operations for to-do lists.
 /// </summary>
@@ -54,6 +55,7 @@ public class TodoListDatabaseService : ITodoListDatabaseService
             DatabaseServiceLogging.NotFound(this.logger, id);
             return null;
         }
+
         DatabaseServiceLogging.RetrievedById(this.logger, id);
         return new TodoListDto { Title = entity.Title, CreatedAt = entity.CreatedAt };
     }

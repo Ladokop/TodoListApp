@@ -48,6 +48,19 @@ public class TodoListController : ControllerBase
         return this.Ok(models);
     }
 
+    [HttpGet("{id:int}")]
+    [Produces("application/json")]
+    public async Task<ActionResult<TodoListModel>> GetById(int id)
+    {
+        var todoList = await this.todoListDatabaseService.GetByIdAsync(id);
+        if (todoList == null)
+        {
+            return this.NotFound();
+        }
+
+        return this.Ok(todoList);
+    }
+
     /// <summary>
     /// Adds a new to-do list.
     /// </summary>

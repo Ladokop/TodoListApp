@@ -1,19 +1,24 @@
 @model TodoListApp.WebApp.Models.TodoListWebApiModel
 
 @{
-    ViewData["Title"] = "Delete To-Do List";
+    ViewData["Title"] = "Edit To-Do List";
 }
 
-<h2>Delete To-Do List</h2>
+<h2>Edit To-Do List</h2>
 
-<h4>Are you sure you want to delete this to-do list?</h4>
-<div>
-    <strong>@Model.Title</strong>
-    <p>@Model.Description</p>
-</div>
-
-<form asp-action="DeleteConfirmed" method="post">
+<form asp-action="Edit" method="post">
     <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Delete</button>
-    <a asp-action="IndexAsync" class="btn btn-secondary">Cancel</a>
+    <input type="hidden" asp-for="CreatedAt" />
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
 </form>

@@ -28,7 +28,6 @@
   <ItemGroup>
     <ProjectReference Include="..\TodoListApp.DataAccess\TodoListApp.DataAccess.csproj" />
     <ProjectReference Include="..\TodoListApp.WebApi.Models\TodoListApp.WebApi.Models.csproj" />
-    <ProjectReference Include="..\TodoListApp.Helper\TodoListApp.Helper.csproj" />
   </ItemGroup>
 
 </Project>
