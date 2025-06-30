@@ -58,5 +58,10 @@ namespace TodoListApp.DataAccess.Entities
         /// </summary>
         [Column("updated_at")]
         public DateTime? UpdatedAt { get; set; }
+
+        /// <summary>
+        /// Navigation property for the tasks in this to-do list.
+        /// </summary>
+        public virtual ICollection<TodoTaskEntity> Tasks { get; set; } = [];
     }
 }

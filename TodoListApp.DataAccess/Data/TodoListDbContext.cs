@@ -23,5 +23,22 @@ namespace TodoListApp.DataAccess.Data
         /// Gets or sets the TodoLists table in the database.
         /// </summary>
         public DbSet<TodoListEntity> TodoLists { get; set; } = null!;
+
+        /// <summary>
+        /// Gets or sets the TodoTasks table in the database.
+        /// </summary>
+        public DbSet<TodoTaskEntity> TodoTasks { get; set; } = null!;
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            _ = modelBuilder.Entity<TodoListEntity>()
+                .HasMany(l => l.Tasks)
+                .WithOne(t => t.TodoList)
+                .HasForeignKey(t => t.TodoListId)
+                .OnDelete(DeleteBehavior.Cascade); // Optional: cascade delete tasks when a list is deleted
+        }
+
     }
 }

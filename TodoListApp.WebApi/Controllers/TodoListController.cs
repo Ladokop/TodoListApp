@@ -31,7 +31,6 @@ public class TodoListController : ControllerBase
     /// </summary>
     /// <returns>A list of to-do list models.</returns>
     [HttpGet]
-    [Produces("application/json")]
     public async Task<ActionResult<IEnumerable<TodoListModel>>> GetAll()
     {
         ApiTodoListControllerLogging.GettingAllTodoLists(this.logger);
@@ -49,7 +48,6 @@ public class TodoListController : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    [Produces("application/json")]
     public async Task<ActionResult<TodoListModel>> GetById(int id)
     {
         var todoList = await this.todoListDatabaseService.GetByIdAsync(id);
@@ -67,8 +65,6 @@ public class TodoListController : ControllerBase
     /// <param name="model">The to-do list model to add.</param>
     /// <returns>The created to-do list model.</returns>
     [HttpPost]
-    [Consumes("application/json")]
-    [Produces("application/json")]
     public async Task<ActionResult<TodoListModel>> Add([FromBody] TodoListModel model)
     {
         if (model == null)
@@ -157,8 +153,6 @@ public class TodoListController : ControllerBase
     /// <param name="model">The updated to-do list model.</param>
     /// <returns>The updated to-do list model, or a meaningful status code if not found or error.</returns>
     [HttpPut("{id:int}")]
-    [Consumes("application/json")]
-    [Produces("application/json")]
     public async Task<ActionResult<TodoListModel>> Update(int id, [FromBody] TodoListModel model)
     {
         if (model == null)
