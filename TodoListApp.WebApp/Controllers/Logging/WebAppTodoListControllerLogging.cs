@@ -129,25 +129,44 @@ internal static class WebAppTodoListControllerLogging
             "Edit POST succeeded for ID {Id}.");
 
     public static void IndexRequested(ILogger logger) => IndexRequestedValue(logger, null);
+
     public static void IndexReturned(ILogger logger, int count) => IndexReturnedValue(logger, count, null);
+
     public static void AddGetRequested(ILogger logger) => AddGetRequestedValue(logger, null);
+
     public static void AddPostRequested(ILogger logger) => AddPostRequestedValue(logger, null);
+
     public static void AddPostModelInvalid(ILogger logger) => AddPostModelInvalidValue(logger, null);
+
     public static void AddPostSucceeded(ILogger logger) => AddPostSucceededValue(logger, null);
+
     public static void DeleteGetRequested(ILogger logger, int id) => DeleteGetRequestedValue(logger, id, null);
+
     public static void DeleteGetModelInvalid(ILogger logger, int id) => DeleteGetModelInvalidValue(logger, id, null);
+
     public static void DeleteGetNotFound(ILogger logger, int id) => DeleteGetNotFoundValue(logger, id, null);
+
     public static void DeleteGetReturned(ILogger logger, int id) => DeleteGetReturnedValue(logger, id, null);
+
     public static void DeletePostRequested(ILogger logger, int id) => DeletePostRequestedValue(logger, id, null);
+
     public static void DeletePostModelInvalid(ILogger logger, int id) => DeletePostModelInvalidValue(logger, id, null);
+
     public static void DeletePostSucceeded(ILogger logger, int id) => DeletePostSucceededValue(logger, id, null);
+
     public static void EditGetRequested(ILogger logger, int id) => EditGetRequestedValue(logger, id, null);
+
     public static void EditGetInvalidId(ILogger logger, int id) => EditGetInvalidIdValue(logger, id, null);
+
     public static void EditGetModelInvalid(ILogger logger, int id) => EditGetModelInvalidValue(logger, id, null);
+
     public static void EditGetNotFound(ILogger logger, int id) => EditGetNotFoundValue(logger, id, null);
+
     public static void EditGetReturned(ILogger logger, int id) => EditGetReturnedValue(logger, id, null);
+
     public static void EditPostRequested(ILogger logger, int id) => EditPostRequestedValue(logger, id, null);
+
     public static void EditPostModelInvalid(ILogger logger, int id) => EditPostModelInvalidValue(logger, id, null);
+
     public static void EditPostSucceeded(ILogger logger, int id) => EditPostSucceededValue(logger, id, null);
 }
-

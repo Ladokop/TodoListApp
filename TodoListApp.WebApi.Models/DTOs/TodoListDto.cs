@@ -29,4 +29,9 @@ public class TodoListDto
     /// Gets or sets the date and time when the to-do list was last updated.
     /// </summary>
     public DateTime UpdatedAt { get; set; }
+
+    /// <summary>
+    /// Gets or sets the list of tasks associated with this to-do list.
+    /// </summary>
+    public List<TodoTaskDto> Tasks { get; set; } = new List<TodoTaskDto>();
 }

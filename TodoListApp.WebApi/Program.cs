@@ -26,6 +26,9 @@ internal static class Program
         // Register the database service with dependency injection
         _ = builder.Services.AddScoped<ITodoListDatabaseService, TodoListDatabaseService>();
 
+        // Register the task database service with dependency injection
+        _ = builder.Services.AddScoped<ITodoTaskDatabaseService, TodoTaskDatabaseService>();
+
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
