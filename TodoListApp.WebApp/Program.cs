@@ -15,8 +15,14 @@ public class Program
 
         _ = builder.Services.AddHttpClient<ITodoListWebApiService, TodoListWebApiService>(client =>
         {
-            client.BaseAddress = new Uri(builder.Configuration["TodoListApiBaseUrl"] ?? throw new InvalidOperationException("TodoListApiBaseUrl configuration not found"));
+            client.BaseAddress = new Uri(builder.Configuration["BaseUrl"] ?? throw new InvalidOperationException("TodoListApiBaseUrl configuration not found"));
         });
+
+        _ = builder.Services.AddHttpClient<ITodoTaskWebApiService, TodoTaskWebApiService>(client =>
+        {
+            client.BaseAddress = new Uri(builder.Configuration["BaseUrl"] ?? throw new InvalidOperationException("TodoTaskApiBaseUrl configuration not found"));
+        });
+
 
         var app = builder.Build();
 

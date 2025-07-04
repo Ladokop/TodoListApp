@@ -1,0 +1,37 @@
+@model TodoListApp.WebApi.Models.Models.TodoTaskModel
+@{
+    ViewBag.Title = "Add Task";
+    var todoListId = ViewBag.TodoListId as int? ?? 0;
+}
+
+<h2>Add Task</h2>
+
+<form asp-action="Add" asp-route-todoListId="@todoListId" method="post">
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="DueDate"></label>
+        <input asp-for="DueDate" class="form-control" type="date" />
+        <span asp-validation-for="DueDate" class="text-danger"></span>
+    </div>
+    <div class="form-group form-check">
+        <input asp-for="IsCompleted" class="form-check-input" />
+        <label asp-for="IsCompleted" class="form-check-label"></label>
+    </div>
+    <button type="submit" class="btn btn-success">Add Task</button>
+    <a asp-action="Index" asp-route-todoListId="@todoListId" class="btn btn-secondary">Back to List</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

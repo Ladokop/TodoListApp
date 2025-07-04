@@ -105,6 +105,11 @@ public class TodoTaskDatabaseService : ITodoTaskDatabaseService
 
     public async Task<TodoTaskDto?> UpdateAsync(TodoTaskDto todoTask)
     {
+        if (todoTask == null)
+        {
+            throw new ArgumentNullException(nameof(todoTask), "The todoTask parameter cannot be null.");
+        }
+
         var entity = await this.context.TodoTasks.FindAsync(todoTask.Id);
         if (entity == null)
         {

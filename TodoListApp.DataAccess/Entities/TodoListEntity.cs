@@ -62,6 +62,6 @@ namespace TodoListApp.DataAccess.Entities
         /// <summary>
         /// Navigation property for the tasks in this to-do list.
         /// </summary>
-        public virtual ICollection<TodoTaskEntity> Tasks { get; set; } = [];
+        public virtual ICollection<TodoTaskEntity> TodoTasks { get; set; } = [];
     }
 }

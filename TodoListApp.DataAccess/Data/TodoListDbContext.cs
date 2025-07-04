@@ -34,7 +34,7 @@ namespace TodoListApp.DataAccess.Data
             base.OnModelCreating(modelBuilder);
 
             _ = modelBuilder.Entity<TodoListEntity>()
-                .HasMany(l => l.Tasks)
+                .HasMany(l => l.TodoTasks)
                 .WithOne(t => t.TodoList)
                 .HasForeignKey(t => t.TodoListId)
                 .OnDelete(DeleteBehavior.Cascade); // Optional: cascade delete tasks when a list is deleted
