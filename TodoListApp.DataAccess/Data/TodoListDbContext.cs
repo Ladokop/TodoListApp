@@ -39,6 +39,5 @@ namespace TodoListApp.DataAccess.Data
                 .HasForeignKey(t => t.TodoListId)
                 .OnDelete(DeleteBehavior.Cascade); // Optional: cascade delete tasks when a list is deleted
         }
-
     }
 }

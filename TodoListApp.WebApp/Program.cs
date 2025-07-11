@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using TodoListApp.DataAccess.Data;
 using TodoListApp.Services.Implementations;
 using TodoListApp.Services.Interfaces;
 
@@ -23,6 +26,10 @@ public class Program
             client.BaseAddress = new Uri(builder.Configuration["BaseUrl"] ?? throw new InvalidOperationException("TodoTaskApiBaseUrl configuration not found"));
         });
 
+        _ = builder.Services.AddDbContext<UsersDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("UsersDbConnection") ?? throw new InvalidOperationException("DefaultConnection configuration not found")));
+
+        _ = builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+            .AddEntityFrameworkStores<UsersDbContext>();
 
         var app = builder.Build();
 

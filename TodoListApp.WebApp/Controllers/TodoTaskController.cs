@@ -155,8 +155,10 @@ public class TodoTaskController : Controller
             dto.DueDate,
             dto.IsCompleted
         );
+
         this.ViewBag.TodoListId = dto.TodoListId;
-        return this.View(model); // <-- Pass the model here!
+        this.ViewBag.IsDeleteAction = true; // Add a flag to distinguish Delete view.
+        return this.View("Delete", model); // Explicitly specify the "Delete" view.
     }
 
     // Handle delete
