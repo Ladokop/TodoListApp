@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TodoListApp.Services.Implementations;
 using TodoListApp.Services.Interfaces;
@@ -6,6 +7,7 @@ using TodoListApp.WebApi.Models.Models;
 
 namespace TodoListApp.WebApp.Controllers;
 
+[Authorize]
 public class TodoTaskController : Controller
 {
     private readonly TodoTaskWebApiService todoTaskWebApiService;

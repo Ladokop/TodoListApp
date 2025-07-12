@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using TodoListApp.DataAccess.Data;
 using TodoListApp.Services.Implementations;
 using TodoListApp.Services.Interfaces;
+using TodoListApp.WebApp.Areas.Identity.Data;
+using UsersDbContext = TodoListApp.WebApp.Areas.Identity.Data.UsersDbContext;
 
 namespace TodoListApp.WebApp;
 
@@ -15,6 +17,11 @@ public class Program
         // Add services to the container.
         _ = builder.Services.AddControllersWithViews();
         _ = builder.Services.AddRazorPages();
+
+        _ = builder.Services.AddRazorPages(options =>
+        {
+            _ = options.Conventions.AuthorizeFolder("/TodoLists");
+        });
 
         _ = builder.Services.AddHttpClient<ITodoListWebApiService, TodoListWebApiService>(client =>
         {
@@ -48,6 +55,7 @@ public class Program
 
         _ = app.UseRouting();
 
+        _ = app.UseAuthentication();
         _ = app.UseAuthorization();
 
         _ = app.MapControllerRoute(

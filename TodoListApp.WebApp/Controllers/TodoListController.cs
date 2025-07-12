@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TodoListApp.Services.Interfaces;
 using TodoListApp.WebApi.Models.DTOs;
@@ -10,6 +11,7 @@ namespace TodoListApp.WebApp.Controllers;
 /// Controller for displaying to-do lists in the browser UI.
 /// Handles CRUD operations for to-do lists via the Web API service.
 /// </summary>
+[Authorize]
 public class TodoListController : Controller
 {
     private readonly ILogger<TodoListController> logger;
